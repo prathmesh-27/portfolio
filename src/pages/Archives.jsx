@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { FaFolder, FaGithub } from "react-icons/fa";
+import { FaFolder } from "react-icons/fa";
 import { MdDateRange } from "react-icons/md";
 import { ExternalLink } from "../components/helper_components/icons";
 import { archieveData } from "../data/info";
