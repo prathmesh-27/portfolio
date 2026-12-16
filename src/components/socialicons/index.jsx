@@ -12,19 +12,18 @@ import {
   FaTwitch,
 } from "react-icons/fa";
 import { socialprofils } from "../../data/info";
-import { theme } from "../../data/theme";
 
 const socials = [
   { key: "github", label: "GitHub", icon: FaGithub },
   { key: "linkedin", label: "LinkedIn", icon: FaLinkedin },
-  { key: "twitter", label: "Twitter", icon: FaTwitter },
-  { key: "youtube", label: "YouTube", icon: FaYoutube },
+  { key: "pinterest", label: "Pinterest Sketches", icon: FaPinterest },
   { key: "kaggle", label: "Kaggle", icon: FaKaggle },
-  { key: "hackerrank", label: "HackerRank", icon: FaHackerrank },
+  { key: "twitter", label: "Twitter", icon: FaTwitter },
   { key: "codepen", label: "CodePen", icon: FaCodepen },
+  { key: "youtube", label: "YouTube", icon: FaYoutube },
+  { key: "hackerrank", label: "HackerRank", icon: FaHackerrank },
   { key: "twitch", label: "Twitch", icon: FaTwitch },
   { key: "facebook", label: "Facebook", icon: FaFacebookF },
-  { key: "pinterest", label: "Pinterest", icon: FaPinterest },
 ];
 
 export const Socialicons = () => {
@@ -34,13 +33,13 @@ export const Socialicons = () => {
 
   return (
     <>
-      {/* DESKTOP: Left side vertical */}
-      <div className="hidden lg:block fixed left-6 top-1/2 -translate-y-1/2 z-50">
-        <div className="relative rounded-2xl border border-white/10 bg-black/30 shadow-xl backdrop-blur-md p-3">
-          {/* glow */}
-          <div className={theme.glow.primary} />
-
-          <ul className="relative flex flex-col gap-3">
+      {/* DESKTOP: Vertical editorial rail */}
+      <aside
+        aria-label="Social profiles"
+        className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 xl:block"
+      >
+        <div className="border-[2.5px] border-border bg-surface p-1 shadow-editorial-sm">
+          <ul className="flex flex-col gap-1">
             {active.map(({ key, label, icon: Icon }) => (
               <li key={key}>
                 <a
@@ -48,39 +47,38 @@ export const Socialicons = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className={"flex items-center justify-center rounded-xl p-2 text-gray-200 transition hover:bg-white/10 " + theme.glow.hover}
+                  title={label}
+                  className="flex h-10 w-10 items-center justify-center text-text transition-colors hover:bg-primary hover:text-white"
                 >
-                  <Icon size={18} />
+                  <Icon size={17} />
                 </a>
               </li>
             ))}
           </ul>
         </div>
-      </div>
+      </aside>
 
-      {/* MOBILE: Bottom floating */}
-      <div className="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md">
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-xl backdrop-blur-md px-4 py-3">
-          {/* glow */}
-          <div className="pointer-events-none absolute -inset-10 bg-gradient-to-r from-teal-500/20 to-emerald-500/20 blur-3xl opacity-70" />
-
-          <ul className="relative flex items-center justify-between gap-2">
-            {active.slice(0, 5).map(({ key, label, icon: Icon }) => (
-              <li key={key} className="flex-1">
-                <a
-                  href={socialprofils[key]}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="flex items-center justify-center rounded-xl py-2 text-gray-200 transition hover:bg-white/10 hover:text-teal-300"
-                >
-                  <Icon size={18} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      {/* MOBILE: Full-bleed bottom bar with 44px touch targets */}
+      <nav
+        aria-label="Social links"
+        className="fixed bottom-0 left-0 z-40 w-full border-t-[2.5px] border-border bg-surface xl:hidden"
+      >
+        <ul className="mx-auto flex max-w-md items-center justify-around px-2 py-1">
+          {active.slice(0, 6).map(({ key, label, icon: Icon }) => (
+            <li key={key}>
+              <a
+                href={socialprofils[key]}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-text transition-colors hover:bg-primary hover:text-white"
+              >
+                <Icon size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </>
   );
 };

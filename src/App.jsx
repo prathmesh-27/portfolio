@@ -2,33 +2,48 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Navbar from "./components/navbar";
 import "./styles/App.css";
-import { Socialicons } from "./components/socialicons/index"
+import { Socialicons } from "./components/socialicons/index";
 import HomePage from "./pages/Homepage";
 import Archives from "./pages/Archives";
 import Loader from "./components/helper_components/loader";
-
+import PortfolioChatbot from "./components/chatbot/PortfolioChatbot";
+import { applyThemeTokens } from "./config/theme.config";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [mode, setMode] = useState(() => {
+    try {
+      return localStorage.getItem("pv-portfolio-mode") || "paper";
+    } catch {
+      return "paper";
+    }
+  });
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 800);
+    const timer = setTimeout(() => setLoading(false), 550);
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    applyThemeTokens(mode);
+    try {
+      localStorage.setItem("pv-portfolio-mode", mode);
+    } catch {
+      // ignore storage errors
+    }
+  }, [mode]);
+
+  const toggleMode = () =>
+    setMode((prev) => (prev === "paper" ? "ink" : "paper"));
+
   if (loading) {
-    return (
-      // <div className={`loader`}>Loading...</div>
-      <div className="[--loader-1:theme(colors.teal.400)] [--loader-2:theme(colors.emerald.500)]">
-        <Loader size={150} color1="var(--loader-1)" color2="var(--loader-2)" />
-      </div>
-    );
+    return <Loader size={96} />;
   }
 
   return (
-    <main>
+    <main className="app min-h-screen bg-page text-text pb-20 xl:pb-0">
       <Router>
-        <Navbar />
+        <Navbar mode={mode} toggleMode={toggleMode} />
 
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -36,6 +51,7 @@ export default function App() {
         </Routes>
 
         <Socialicons />
+        <PortfolioChatbot />
       </Router>
     </main>
   );

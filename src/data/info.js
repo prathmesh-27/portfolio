@@ -1,211 +1,435 @@
 import {
-    Code2,
-    Lightbulb,
-    Palette,
-    Rocket,
-} from "../components/helper_components/icons"
+  Code2,
+  Lightbulb,
+  Palette,
+  Rocket,
+} from "../components/helper_components/icons";
 
-
-
+import heroPanelTop from "../assets/art/hero-panel-top.jpg";
+import heroPanelLeft from "../assets/art/hero-panel-left.jpg";
+import heroPanelRight from "../assets/art/hero-panel-right.jpg";
+import profilePhoto from "../assets/images/my_image.jpeg";
+import medilinkImg from "../assets/projects/Medilink.png";
+import surveilAiImg from "../assets/projects/SurveilAI.png";
 
 const info = {
-    name: "Prathmesh Vairale",
-    mail: "prathmeshvairale17@gmail.com",
-    about: "I am a Computer Science graduate passionate about web development and AI/ML.",
-    resume: "https://drive.google.com/file/d/1bLbH5s6ioaJEbjevTqmWMkntHrE38YAt/view?usp=sharing"
-
+  name: "Prathmesh Vairale",
+  shortName: "PRATHMESH",
+  issueTag: "VOL. 01 — INDORE / HYDERABAD",
+  mail: "prathmeshvairale17@gmail.com",
+  about:
+    "Computer Science graduate building full-stack web platforms and agentic AI systems — with a sketchbook never far from the keyboard.",
+  resume:
+    "https://drive.google.com/file/d/1bLbH5s6ioaJEbjevTqmWMkntHrE38YAt/view?usp=sharing",
 };
-
-// src/data/heroInfo.js
 
 const heroInfo = {
-    greeting: "Namaste! My Name is",
-    title: "Full-Stack developer & AIML Explorer",
-    connectLine: "Nice to e-connect!",
-    bio: [
-        "Building elegant, consistant and powerful web applications.",
-        `In my free time, I like to sketch for fun—it’s my way of relaxing and staying creative.
-       You can find me sharing my sketches on <a href="https://www.pinterest.com" target="_blank" class="hover-underline-word">
-       <span class='target-word'>Pinterest</span></a>.`
-    ],
-    contactText: "Contact Me !",
-    currentWork: "Job Tracker Web App",
-    currentStatus: "",
-    availability: "Available for internships & freelance 🚀",
+  greeting: "NAMASTE — PORTFOLIO EDITION",
+  headlineLines: ["PRATHMESH", "VAIRALE", "FULL-STACK", "& AI/ML"],
+  title: "Full-Stack Developer, AI/ML Explorer & Sketch Artist",
+  subtitle: "Here is where clean engineering meets hand-inked visual craft.",
+  connectLine: "Nice to e-connect!",
+  bio: [
+    "Building sharp, scalable web applications and agentic AI workflows with an illustrator's eye for composition.",
+    `In my free time, I sketch and paint in oils — it’s how I think visually and reset between builds. You can find my sketches on <a href="https://www.pinterest.com/prathmeshvairale" target="_blank" rel="noreferrer" class="hover-underline-word"><span class="target-word">Pinterest</span></a>.`,
+  ],
+  contactText: "Start a Conversation",
+  currentWork: "CareerPilot AI — Agentic Job Platform",
+  currentStatus: "Architecting multi-agent FastAPI + React workflows",
+  availability: "Open to AI/Full-Stack roles & select builds",
+  artPanels: {
+    top: heroPanelTop,
+    left: heroPanelLeft,
+    right: heroPanelRight,
+  },
 };
 
+const tocItems = [
+  {
+    number: "01",
+    title: "ABOUT ME",
+    subtitle: "Background, creative philosophy & studio notes",
+    target: "about",
+  },
+  {
+    number: "02",
+    title: "WHAT I DO",
+    subtitle: "Process, skill ratings, focus areas & stack",
+    target: "skills",
+  },
+  {
+    number: "03",
+    title: "MY WORK",
+    subtitle: "Interactive Project Watch dial & full archive",
+    target: "projects",
+  },
+  {
+    number: "04",
+    title: "CONTACT",
+    subtitle: "Direct inbox, socials & collaboration",
+    target: "contact",
+  },
+];
 
-// src/data/info.js
 const aboutInfo = {
-
-    intro: "I’m Prathmesh Vairale from Indore. I love solving real-world problems and building solutions that make a difference.",
-    introParagraphs: [
-        {
-            text: `My coding journey started in my first year at the 
-          <span class='highlight color-mint'>Institute of Engineering and Science, IPS Academy, Indore</span>.
-          <span class='color-blue'> I’m a B.Tech (CSE)</span> graduate with a passion for solving real-world problems through tech.`,
-        },
-        {
-            text: "Currently exploring opportunities and open to freelance gigs—I love projects that push my creativity and skills.",
-        },
-        {
-            text: `When I’m not working, you’ll find me geeking out on 
-          <span class='color-blue'>AI</span>, trying new tech, or learning the next cool language.`,
-        },
-    ],
-    hobbiesTitle: "A Peek into My Hobbies and Interests",
-    hobbies: [
-        "Sketching my thoughts and ideas",
-        "The Joy of Gardening",
-    ],
-    imageUrl: require('../assets/images/my_image.jpeg')
-    ,
+  intro:
+    "I’m Prathmesh Vairale from Indore. I solve real-world problems by pairing disciplined software engineering with an artist's sense of craft.",
+  introParagraphs: [
+    {
+      text: `My coding journey started in my first year at the <span class='highlight'>Institute of Engineering and Science, IPS Academy, Indore</span>. As a <span class='highlight'>B.Tech (CSE)</span> graduate, I love turning messy real-world workflows into crisp, reliable products.`,
+    },
+    {
+      text: `Today my work centers on <span class='highlight'>Generative AI, Agentic AI & LLMs</span> alongside modern full-stack engineering — building tools that feel fast, intentional, and human.`,
+    },
+    {
+      text: "Whether I’m structuring a RAG pipeline in Python or blocking out values on canvas with PO Red and Charcoal Ink, I care deeply about contrast, clarity, and zero fluff.",
+    },
+  ],
+  values: [
+    {
+      title: "SYSTEMS THINKING",
+      description:
+        "Clean API contracts, modular architectures, and pragmatic tech choices that survive real traffic.",
+    },
+    {
+      title: "CRAFT & CONTRAST",
+      description:
+        "Interfaces shouldn't look like boilerplate. Every grid line, typeface, and interaction is deliberate.",
+    },
+    {
+      title: "LOCAL-FIRST AI",
+      description:
+        "Building practical LLM and RAG tooling with Gemini, Ollama, and FastAPI without unnecessary bloat.",
+    },
+  ],
+  hobbiesTitle: "OFF THE CLOCK — STUDIO NOTES",
+  hobbies: [
+    "Hand-drawn sketching, anime frame studies & oil painting",
+    "The quiet joy of gardening",
+    "Retro Hindi classics on loop — Kishore Kumar while coding",
+  ],
+  studioPalette: [
+    { name: "PO Red", hex: "#BE4032" },
+    { name: "Ink Black", hex: "#0A0A0A" },
+    { name: "Brilliant White", hex: "#FFFFFF" },
+    { name: "Raw Umber", hex: "#3C3C3D" },
+    { name: "GL Yellow", hex: "#D9A438" },
+  ],
+  nowSpinning: {
+    artist: "Kishore Kumar",
+    track: "Pal Pal Dil Ke Paas · Retro Vinyl Loop",
+  },
+  imageUrl: profilePhoto,
 };
 
 const techStack = [
-    { name: "Django", icon: "devicon-django-plain" },
-    { name: "JavaScript", icon: "devicon-javascript-plain" },
-    { name: "Flask", icon: "devicon-flask-original" },
-    { name: "Numpy", icon: "devicon-numpy-plain" },
-    { name: "Git", icon: "devicon-git-plain" },
-    { name: "GitHub", icon: "devicon-github-original" },
-    { name: "Python", icon: "devicon-python-plain" },
-    { name: "React", icon: "devicon-react-original" },
-    { name: "MongoDB", icon: "devicon-mongodb-plain" },
-    { name: "Tailwind", icon: "devicon-tailwindcss-plain" },
-    { name: "Node.js", icon: "devicon-nodejs-plain" },
-    { name: "Express", icon: "devicon-express-original" },
+  { name: "Python", icon: "devicon-python-plain", category: "Core" },
+  { name: "React", icon: "devicon-react-original", category: "Frontend" },
+  { name: "JavaScript", icon: "devicon-javascript-plain", category: "Frontend" },
+  { name: "Tailwind", icon: "devicon-tailwindcss-plain", category: "Frontend" },
+  { name: "Django", icon: "devicon-django-plain", category: "Backend" },
+  { name: "Flask", icon: "devicon-flask-original", category: "Backend" },
+  { name: "Node.js", icon: "devicon-nodejs-plain", category: "Backend" },
+  { name: "Express", icon: "devicon-express-original", category: "Backend" },
+  { name: "MongoDB", icon: "devicon-mongodb-plain", category: "Data" },
+  { name: "NumPy", icon: "devicon-numpy-plain", category: "AI / Data" },
+  { name: "Git", icon: "devicon-git-plain", category: "Workflow" },
+  { name: "GitHub", icon: "devicon-github-original", category: "Workflow" },
 ];
 
-
-
 const skillAndServicesData = {
-    processSteps: [
-        {
-            number: "01",
-            title: "Concept",
-            description: "Understanding your requirements and goals",
-            icon: <Lightbulb className="w-5 h-5" />,
-        },
-        {
-            number: "02",
-            title: "Design",
-            description: "Creating wireframes and visual designs",
-            icon: <Palette className="w-5 h-5" />,
-        },
-        {
-            number: "03",
-            title: "Develop",
-            description: "Building with clean, scalable code",
-            icon: <Code2 className="w-5 h-5" />,
-        },
-        {
-            number: "04",
-            title: "Launch",
-            description: "Testing, deployment, and ongoing support",
-            icon: <Rocket className="w-5 h-5" />,
-        },
-    ]
-}
-
-
-
-
-
-const socialprofils = {
-    mail: "prathmeshvairale17@gmail.com",
-    github: "https://github.com/prathmesh-27",
-    linkedin: "https://www.linkedin.com/in/prathmesh-vairale",
-    twitter: "https://twitter.com/PrathmVairale27",
-    codepen: "https://codepen.io/prathmesh-vairale",
-    // hackerrank: "https://www.hackerrank.com/profile/prathmeshvairale",
-    kaggle: "https://www.kaggle.com/prathmeshvairale",
-    // youtube: "",
-    pinterest: "https://www.pinterest.com/prathmeshvairale",
+  processSteps: [
+    {
+      number: "01",
+      title: "CONCEPT",
+      description:
+        "Dissecting the problem, user flow, and data boundaries before writing a line of code.",
+      icon: Lightbulb,
+    },
+    {
+      number: "02",
+      title: "DESIGN",
+      description:
+        "Sketching wireframes, typography grids, and crisp visual hierarchy on paper and screen.",
+      icon: Palette,
+    },
+    {
+      number: "03",
+      title: "DEVELOP",
+      description:
+        "Engineering modular backends, AI pipelines, and responsive frontends built to scale.",
+      icon: Code2,
+    },
+    {
+      number: "04",
+      title: "LAUNCH",
+      description:
+        "Testing edge cases, optimizing performance, deploying cleanly, and iterating with feedback.",
+      icon: Rocket,
+    },
+  ],
+  skillRatings: [
+    { label: "PYTHON & AI/ML", score: 5, max: 5 },
+    { label: "FULL-STACK WEB", score: 4, max: 5 },
+    { label: "GENAI / RAG", score: 4, max: 5 },
+    { label: "VISUAL CRAFT", score: 4, max: 5 },
+  ],
+  focusAreas: [
+    {
+      percent: 50,
+      title: "FULL-STACK",
+      description:
+        "React, Django, FastAPI & REST platforms designed for clarity and speed.",
+    },
+    {
+      percent: 35,
+      title: "AI & AGENTS",
+      description:
+        "LLMs, RAG pipelines, computer vision & practical intelligent automation.",
+    },
+    {
+      percent: 15,
+      title: "VISUAL ART",
+      description:
+        "Editorial layouts, hand sketching, and oil-paint inspired color discipline.",
+    },
+  ],
+  timeline: [
+    {
+      year: "2023",
+      title: "FOUNDATIONS",
+      detail: "Built full-stack Java Flight Ticket Management & core CS systems.",
+    },
+    {
+      year: "2024",
+      title: "COMPUTER VISION",
+      detail: "Completed MP-FIITD CV track & shipped SurveilAI real-time detection.",
+    },
+    {
+      year: "2025",
+      title: "HEALTH & GENAI",
+      detail: "Built Medi-Link platform, RAG Book Chatbot & Gemini SQL Query Writer.",
+    },
+    {
+      year: "2026",
+      title: "AGENTIC AI",
+      detail: "Focusing on GenAI/LLMs & architecting CareerPilot AI platform.",
+    },
+  ],
+  resumeEducation: [
+    {
+      period: "2021 – 2025",
+      title: "B.Tech in Computer Science & Engineering",
+      org: "IES, IPS Academy, Indore",
+    },
+    {
+      period: "2024",
+      title: "Computer Vision Builder Certification",
+      org: "MP-FIITD — Applied Vision & ML",
+    },
+  ],
+  resumeHighlights: [
+    {
+      period: "2026",
+      title: "Generative AI, Agentic AI & Data Analytics",
+      org: "Software Dev — Pharma & AI Systems",
+    },
+    {
+      period: "2024 – 2026",
+      title: "Independent Full-Stack & AI Builder",
+      org: "CareerPilot AI, Medi-Link, SurveilAI",
+    },
+  ],
 };
 
+const socialprofils = {
+  mail: "prathmeshvairale17@gmail.com",
+  github: "https://github.com/prathmesh-27",
+  linkedin: "https://www.linkedin.com/in/prathmesh-vairale",
+  twitter: "https://twitter.com/PrathmVairale27",
+  codepen: "https://codepen.io/prathmesh-vairale",
+  kaggle: "https://www.kaggle.com/prathmeshvairale",
+  pinterest: "https://www.pinterest.com/prathmeshvairale",
+};
 
 const dataportfolio = [
-    {
-        section: "Projects",
-        items: [
-            {
-                img: require('../assets/projects/Medilink.png'),
-                glink: "https://github.com/prathmesh-27/Medilink",
-                title: "Medi-Link",
-                description: "MediLink is a comprehensive healthcare management system designed to streamline patient records, appointments, and medical data management. Built using Django and SQLite, MediLink provides a user-friendly interface for doctors, patients, and administrators to access and manage health records efficiently.",
-                ylink: "",
-                duration: "Jan,2025 to April,2025",
-                technologies: ["Python", "Django", "Sqlite", "Flask",],
-            },
-            {
-                img: require('../assets/projects/SurveilAI.png'),
-                glink: "https://github.com/prathmesh-27/SurveilAI",
-                title: "SurveilAI",
-                description: "SurveilAI is a real-time crime detection web application that uses AI and computer vision to monitor security cameras and identify suspicious activities. It sends alerts to authorities in case of a crime, offering an intuitive interface for organization admins to manage their cameras. The app is under development, with ongoing improvements to model accuracy and email notification integration.",
-                ylink: "",
-                duration: "August,2024 to Nov,2024",
-                technologies: ["Python", "Tensorflow", "MongoDB", "Flask",],
-            },
-        ],
-    }
+  {
+    section: "Projects",
+    items: [
+      {
+        id: "medi-link",
+        index: "01",
+        img: medilinkImg,
+        glink: "https://github.com/prathmesh-27/Medilink",
+        title: "Medi-Link",
+        subtitle: "HEALTHCARE PLATFORM",
+        description:
+          "Comprehensive healthcare management system streamlining patient records, appointments, and clinical workflows for doctors, patients, and administrators.",
+        ylink: "",
+        duration: "JAN 2025 – APR 2025",
+        technologies: ["Python", "Django", "SQLite", "Flask"],
+      },
+      {
+        id: "surveilai",
+        index: "02",
+        img: surveilAiImg,
+        glink: "https://github.com/prathmesh-27/SurveilAI",
+        title: "SurveilAI",
+        subtitle: "COMPUTER VISION SECURITY",
+        description:
+          "Real-time crime detection web application powered by AI and computer vision to monitor security feeds, detect anomalies, and alert authorities instantly.",
+        ylink: "",
+        duration: "AUG 2024 – NOV 2024",
+        technologies: ["Python", "TensorFlow", "MongoDB", "Flask"],
+      },
+    ],
+  },
 ];
 
 const projectsOld = [
-
-
-    {
-        title: "Book Suggestion Chatbot",
-        description: "Developed a book recommendation system using Retrieval-Augmented Generation (RAG) with Ollama. Cleaned and processed a book dataset, converted it into CSV, and built a pipeline that retrieves relevant books and generates personalized suggestions using a local LLM.",
-        tags: ["Python", "Pandas", "CSV", "RAG", "Ollama"],
-        glink: "https://github.com/prathmesh-27/Book_suggestion_using_RAG",
-    },
-    {
-        title: "CineSense",
-        description: "CineSense is a Flask-based movie recommendation system using sentiment analysis and content-based filtering with cosine similarity to deliver personalized, rating-based OTT movie suggestions efficiently.",
-        tags: ["Python", "Flask", "SQLite", "REST API", "Cosine similarity"],
-        glink: "https://github.com/prathmesh-27/CineSense",
-    },
-    {
-        title: "Breast Cancer Prediction System",
-        description: "A web app that predicts breast cancer risk using machine learning and diagnostic data.",
-        tags: ["Python", "ML", "REST API"],
-        glink: "https://github.com/prathmesh-27/Breast_Cancer_Prediction",
-    },
-
+  {
+    id: "careerpilot-ai",
+    index: "03",
+    title: "CareerPilot AI",
+    subtitle: "AGENTIC JOB PLATFORM",
+    duration: "2026 — IN PROGRESS",
+    description:
+      "Free-model-first, AI-powered job application tracking and career management platform powered by multi-agent FastAPI pipelines, React, and local/Gemini LLMs.",
+    tags: ["React", "FastAPI", "Python", "Gemini / Ollama", "Agents"],
+    glink: "https://github.com/prathmesh-27",
+  },
+  {
+    id: "book-rag",
+    index: "04",
+    title: "Book Suggestion RAG",
+    subtitle: "LOCAL LLM RECOMMENDER",
+    duration: "2025",
+    description:
+      "Retrieval-Augmented Generation (RAG) book recommender using Ollama. Processes structured book metadata and generates tailored local-LLM recommendations.",
+    tags: ["Python", "Pandas", "RAG", "Ollama"],
+    glink: "https://github.com/prathmesh-27/Book_suggestion_using_RAG",
+  },
+  {
+    id: "cinesense",
+    index: "05",
+    title: "CineSense",
+    subtitle: "OTT MOVIE ENGINE",
+    duration: "2024",
+    description:
+      "Flask-based OTT movie recommendation engine combining sentiment analysis and content-based cosine similarity for fast, personalized picks.",
+    tags: ["Python", "Flask", "SQLite", "REST API", "NLP"],
+    glink: "https://github.com/prathmesh-27/CineSense",
+  },
+  {
+    id: "breast-cancer-ml",
+    index: "06",
+    title: "Breast Cancer Predictor",
+    subtitle: "DIAGNOSTIC ML APP",
+    duration: "2024",
+    description:
+      "Diagnostic machine learning web application predicting breast cancer risk from clinical feature measurements via a clean REST interface.",
+    tags: ["Python", "Machine Learning", "REST API"],
+    glink: "https://github.com/prathmesh-27/Breast_Cancer_Prediction",
+  },
 ];
 
+const topWatchProjects = [
+  {
+    id: dataportfolio[0].items[0].id,
+    index: "01",
+    title: dataportfolio[0].items[0].title,
+    subtitle: dataportfolio[0].items[0].subtitle,
+    duration: dataportfolio[0].items[0].duration,
+    description: dataportfolio[0].items[0].description,
+    technologies: dataportfolio[0].items[0].technologies,
+    image: dataportfolio[0].items[0].img,
+    href: dataportfolio[0].items[0].glink,
+    status: "Shipped",
+  },
+  {
+    id: dataportfolio[0].items[1].id,
+    index: "02",
+    title: dataportfolio[0].items[1].title,
+    subtitle: dataportfolio[0].items[1].subtitle,
+    duration: dataportfolio[0].items[1].duration,
+    description: dataportfolio[0].items[1].description,
+    technologies: dataportfolio[0].items[1].technologies,
+    image: dataportfolio[0].items[1].img,
+    href: dataportfolio[0].items[1].glink,
+    status: "Shipped",
+  },
+  {
+    id: projectsOld[0].id,
+    index: "03",
+    title: projectsOld[0].title,
+    subtitle: projectsOld[0].subtitle,
+    duration: projectsOld[0].duration,
+    description: projectsOld[0].description,
+    technologies: projectsOld[0].tags,
+    icon: "AI",
+    href: projectsOld[0].glink,
+    status: "Active Build",
+  },
+  {
+    id: projectsOld[1].id,
+    index: "04",
+    title: projectsOld[1].title,
+    subtitle: projectsOld[1].subtitle,
+    duration: projectsOld[1].duration,
+    description: projectsOld[1].description,
+    technologies: projectsOld[1].tags,
+    icon: "RAG",
+    href: projectsOld[1].glink,
+    status: "Shipped",
+  },
+];
 
 const archieveData = [
-    {
-        title: "Query Writer",
-        category: "Project",
-        date: "July-2025",
-        description: "Transform natural language into powerful SQL queries — and understand them too — using Google Gemini + Django by providing table structure and goal",
-        glink: "https://github.com/prathmesh-27/Query-Writer",
-    },
-    {
-        title: "Computer Vision Builder",
-        category: "Course",
-        date: "Jan-Mar-2024",
-        description: "A Course Provided by MP-FIITD covering the basic to medium knowledge on computer vision",
-        glink: "https://drive.google.com/file/d/1KwX9ZVtG8pxKzJ3KpTqNzUehLf4jd1qc/view?usp=sharing",
-    },
-    {
-        title: "Flight Ticket Booking Management",
-        category: "Project",
-        date: "May-July-2023",
-        description: "A full-stack application that streamlines the process of booking, managing, and cancelling flight tickets using java.",
-        glink: "https://github.com/prathmesh-27/flight-ticket-management",
-    },
+  {
+    title: "Query Writer",
+    category: "Project",
+    date: "July 2025",
+    description:
+      "Transform natural language into clean SQL queries — and explain them — using Google Gemini + Django from any table schema.",
+    glink: "https://github.com/prathmesh-27/Query-Writer",
+  },
+  {
+    title: "Computer Vision Builder",
+    category: "Course",
+    date: "Jan – Mar 2024",
+    description:
+      "Hands-on certification by MP-FIITD covering foundational to intermediate computer vision models and pipelines.",
+    glink:
+      "https://drive.google.com/file/d/1KwX9ZVtG8pxKzJ3KpTqNzUehLf4jd1qc/view?usp=sharing",
+  },
+  {
+    title: "Flight Ticket Booking Management",
+    category: "Project",
+    date: "May – Jul 2023",
+    description:
+      "Full-stack Java application streamlining flight search, reservation, booking management, and cancellation workflows.",
+    glink: "https://github.com/prathmesh-27/flight-ticket-management",
+  },
 ];
 
-
 const contactConfig = {
-    YOUR_EMAIL: "prathmeshvairale1803@gmail.com",
-    YOUR_FONE: "(+91)88279-71844",
-    description: "My inbox is always open. Whether you have a question or just want to say hello, I'll try my best to get back to you! Feel free to mail me about any relevant job updates.",
+  YOUR_EMAIL: "prathmeshvairale1803@gmail.com",
+  YOUR_FONE: "(+91) 88279-71844",
+  description:
+    "My inbox is always open. Whether you have an AI/full-stack role, a wild product idea, or just want to talk code and art — drop a note.",
 };
 
-
-export { info, socialprofils, dataportfolio, projectsOld, aboutInfo, heroInfo, skillAndServicesData, archieveData, contactConfig, techStack };
+export {
+  info,
+  socialprofils,
+  dataportfolio,
+  projectsOld,
+  topWatchProjects,
+  aboutInfo,
+  heroInfo,
+  tocItems,
+  skillAndServicesData,
+  archieveData,
+  contactConfig,
+  techStack,
+};

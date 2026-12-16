@@ -1,14 +1,9 @@
 /* File: src/styles/App.css */
 :root {
-  --loader-1: #e5e7eb;
-  --loader-2: #6b7280;
+  --loader-1: #0A0A0A;
+  --loader-2: #BE4032;
 }
 
-/* Common App Styles (For example, App container styles) */
 .app {
-  text-align: center;
-}
-
-.section-content {
-  padding: 20px;
+  min-height: 100vh;
 }

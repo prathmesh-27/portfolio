@@ -1,0 +1,488 @@
+/* ProjectWatch — 100% Driven by Centralized Theme Tokens (theme.config.js) */
+
+.pw-root {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.pw-watch {
+  position: relative;
+  width: clamp(248px, 76vw, 376px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+/* Concentric outer rotating dial */
+.pw-dial {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  border: clamp(10px, 2.6vw, 15px) solid var(--gray-800);
+  background:
+    radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.25) 59%, transparent 64%),
+    conic-gradient(
+      from 0deg,
+      var(--gray-700),
+      var(--gray-900) 12.5%,
+      var(--gray-700) 25%,
+      var(--gray-900) 37.5%,
+      var(--gray-700) 50%,
+      var(--gray-900) 62.5%,
+      var(--gray-700) 75%,
+      var(--gray-900) 87.5%,
+      var(--gray-700)
+    );
+  box-shadow:
+    0 0 0 2.5px var(--color-border),
+    inset 0 0 0 2px var(--gray-500),
+    inset 0 0 0 6px var(--gray-900);
+  transition:
+    transform var(--motion-emphasized) var(--ease-standard),
+    box-shadow var(--motion-standard) var(--ease-standard),
+    filter var(--motion-fast) var(--ease-standard);
+  touch-action: none;
+  cursor: grab;
+}
+
+.pw-dial-dragging {
+  cursor: grabbing;
+  filter: brightness(1.08);
+  transition: box-shadow var(--motion-fast) var(--ease-standard);
+}
+
+.pw-is-on .pw-dial {
+  box-shadow:
+    0 0 0 2.5px var(--color-border),
+    0 0 0 6px var(--color-primary-soft),
+    inset 0 0 0 2px var(--color-primary),
+    inset 0 0 0 6px var(--gray-900);
+}
+
+.pw-dial:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 6px;
+}
+
+/* Cardinal dial markers */
+.pw-dial-mark {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 2.5px solid var(--gray-900);
+  box-shadow: 0 0 0 1.5px var(--gray-300);
+}
+
+.pw-mark-top {
+  top: 5.5%;
+  left: calc(50% - 5.5px);
+}
+.pw-mark-right {
+  right: 5.5%;
+  top: calc(50% - 5.5px);
+}
+.pw-mark-bottom {
+  bottom: 5.5%;
+  left: calc(50% - 5.5px);
+}
+.pw-mark-left {
+  left: 5.5%;
+  top: calc(50% - 5.5px);
+}
+
+.pw-dial-center {
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+/* Concentric inner bezel */
+.pw-bezel {
+  position: relative;
+  z-index: 2;
+  width: 77%;
+  aspect-ratio: 1;
+  padding: 3.5%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--gray-600), var(--gray-900) 52%, var(--gray-700));
+  box-shadow:
+    0 0 0 5px var(--gray-900),
+    0 0 0 7.5px var(--gray-500),
+    inset 0 2px 4px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+/* Circular watch screen */
+.pw-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 22%, var(--gray-800), var(--gray-900) 78%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.7);
+}
+
+.pw-screen-content {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity var(--motion-standard) var(--ease-standard),
+    transform var(--motion-standard) var(--ease-standard);
+}
+
+.pw-content-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pw-project {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 13% 12% 11%;
+  color: var(--gray-0);
+}
+
+.pw-screen-topline,
+.pw-project-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Space Mono", monospace;
+  font-size: clamp(8px, 2vw, 10px);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.pw-brand {
+  color: var(--gray-300);
+}
+
+.pw-live {
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pw-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.pw-project-art {
+  width: 30%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-primary);
+  border-radius: 18%;
+  overflow: hidden;
+  background: var(--gray-800);
+}
+
+.pw-project-art span {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(20px, 5vw, 30px);
+  color: var(--color-primary);
+}
+
+.pw-project-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pw-project-meta {
+  font-family: "Space Mono", monospace;
+  color: var(--color-primary);
+  font-size: clamp(7px, 1.8vw, 9px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pw-project-title {
+  max-width: 96%;
+  margin: 0;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(13px, 3.2vw, 19px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.pw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.pw-tags span {
+  font-family: "Space Mono", monospace;
+  color: var(--gray-0);
+  border: 1px solid var(--gray-500);
+  padding: 2px 6px;
+  font-size: clamp(7px, 1.6vw, 8.5px);
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pw-project-footer {
+  color: var(--gray-300);
+}
+
+.pw-project-footer a {
+  color: var(--color-primary);
+  pointer-events: auto;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pw-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  color: var(--gray-300);
+}
+
+.pw-off-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12%;
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  color: var(--gray-300);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.pw-off-symbol {
+  color: var(--color-primary);
+  font-size: clamp(32px, 8vw, 48px);
+  line-height: 1;
+}
+
+.pw-off-state small {
+  font-size: 9px;
+  color: var(--gray-400);
+}
+
+.pw-content-visible ~ .pw-off-state {
+  display: none;
+}
+
+.pw-screen-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    transparent 36%,
+    transparent 74%,
+    rgba(255, 255, 255, 0.02)
+  );
+  pointer-events: none;
+}
+
+/* Power Crown Button — 44px minimum touch target */
+.pw-power {
+  position: absolute;
+  z-index: 4;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--gray-900);
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--gray-600), var(--gray-900));
+  box-shadow: 0 0 0 2px var(--color-border);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--motion-instant) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard);
+}
+
+.pw-power:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.pw-power span {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--gray-300);
+  border-radius: 50%;
+  position: relative;
+}
+
+.pw-power span::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 9px;
+  background: var(--gray-300);
+  left: calc(50% - 1px);
+  top: -5px;
+}
+
+.pw-power-on {
+  box-shadow: 0 0 0 2.5px var(--color-primary);
+}
+
+.pw-power-on span {
+  border-color: var(--color-primary);
+}
+
+.pw-power-on span::before {
+  background: var(--color-primary);
+}
+
+.pw-side-button {
+  position: absolute;
+  right: -8px;
+  width: 10px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--gray-700);
+  border: 2px solid var(--gray-900);
+  z-index: 0;
+}
+
+.pw-side-button-top {
+  top: 25%;
+}
+
+.pw-side-button-bottom {
+  bottom: 25%;
+}
+
+/* Accessible Mobile & Desktop Control Strip */
+.pw-controls {
+  margin-top: 22px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pw-step-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-instant) var(--ease-standard);
+}
+
+.pw-step-btn:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--white);
+}
+
+.pw-step-btn:active {
+  transform: scale(0.97);
+}
+
+.pw-index-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pw-index-pill {
+  min-width: 40px;
+  min-height: 44px;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
+}
+
+.pw-index-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.pw-index-pill.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--white);
+}
+
+.pw-hint {
+  margin-top: 10px;
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .pw-watch {
+    width: clamp(232px, 74vw, 290px);
+  }
+  .pw-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-dial,
+  .pw-screen-content,
+  .pw-power {
+    transition: none;
+  }
+}
